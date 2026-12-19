@@ -107,3 +107,7 @@ CMS → Categories → *Add new* (e.g. `spices`, status *Coming soon*) → CMS �
 The site was tested with 150+ automated checks: security headers, CSRF, SQL-injection input,
 signup/login/lockout/OTP reset, every CMS create/update/delete, uploads (fake files rejected),
 live updates, and every page on desktop and mobile for console errors, broken images and sideways scrolling.
+
+### Vercel runtime note
+
+The SQLite database and user uploads use `/tmp/clearpath` on Vercel so the app can run in serverless functions. This storage is temporary and may reset between function instances or deployments; connect durable database and file storage before relying on persistent admin edits or customer uploads.
